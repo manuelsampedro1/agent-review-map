@@ -17,22 +17,22 @@ The tool is dependency-free and local-first. It does not call GitHub, infer priv
 ## Install
 
 ```sh
-python -m pip install --upgrade pip
-python -m pip install -e .
+python3 -m pip install --upgrade pip
+python3 -m pip install -e .
 ```
 
 Or run without installing:
 
 ```sh
-PYTHONPATH=src python -m agent_review_map examples/mixed.diff
+PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff
 ```
 
 ## Usage
 
 ```sh
-git diff -- . | agent-review-map -
-agent-review-map examples/mixed.diff
-agent-review-map examples/mixed.diff --format json
+git diff -- . | PYTHONPATH=src python3 -m agent_review_map -
+PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff
+PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --format json
 ```
 
 ## Example Output
@@ -71,8 +71,10 @@ agent-review-map examples/mixed.diff --format json
 ## Development
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests
-PYTHONPATH=src python -m agent_review_map examples/mixed.diff --format json
+make test
+make lint
+make build
+make smoke
 ```
 
 ## Fit With The Agent Workflow Stack

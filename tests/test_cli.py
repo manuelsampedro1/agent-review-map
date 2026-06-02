@@ -77,6 +77,18 @@ class ReviewMapTests(unittest.TestCase):
         self.assertEqual(payload["schema_version"], "agent-review-map.v1")
         self.assertIn("handoff_order", payload)
 
+    def test_cli_markdown_output_names_review_lanes(self):
+        stdout = io.StringIO()
+
+        with redirect_stdout(stdout):
+            code = main(["examples/mixed.diff"])
+
+        self.assertEqual(code, 0)
+        output = stdout.getvalue()
+        self.assertIn("# Agent Review Map", output)
+        self.assertIn("## Review Lanes", output)
+        self.assertIn("### security", output)
+
 
 if __name__ == "__main__":
     unittest.main()
