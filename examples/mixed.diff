@@ -1,0 +1,33 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 1111111..2222222 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -1,2 +1,4 @@
+ name: CI
+-run: old
++run: new
++permissions: read-all
+diff --git a/src/auth/token_store.py b/src/auth/token_store.py
+index 3333333..4444444 100644
+--- a/src/auth/token_store.py
++++ b/src/auth/token_store.py
+@@ -1,2 +1,4 @@
+ def save(token):
+-    pass
++    assert token
++    return token
+diff --git a/tests/test_token_store.py b/tests/test_token_store.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_token_store.py
+@@ -0,0 +1,3 @@
++def test_save():
++    assert True
++    assert True
+diff --git a/README.md b/README.md
+index 5555555..6666666 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ old
++new claim
