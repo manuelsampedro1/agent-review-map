@@ -10,5 +10,5 @@ build:
 	python3 -m compileall -q src tests
 
 smoke:
-	PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --format json >/tmp/agent-review-map-mixed.json
-	PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff >/tmp/agent-review-map-mixed.md
+	PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --proof-packet examples/proof-packet.json --format json >/tmp/agent-review-map-mixed.json
+	PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --proof-packet examples/proof-packet.json >/tmp/agent-review-map-mixed.md

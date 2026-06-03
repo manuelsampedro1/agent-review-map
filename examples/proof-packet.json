@@ -1,0 +1,37 @@
+{
+  "schema_version": "agent-proof-packet.v1",
+  "title": "Review-map evidence",
+  "verdict": "complete",
+  "changed_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "summary": "Workflow permissions and CI behavior changed."
+    },
+    {
+      "path": "src/auth/token_store.py",
+      "summary": "Token persistence behavior changed."
+    },
+    {
+      "path": "tests/test_token_store.py",
+      "summary": "Token-store test coverage was added."
+    },
+    {
+      "path": "README.md",
+      "summary": "Public documentation claim changed."
+    }
+  ],
+  "checks": [
+    {
+      "name": "make test",
+      "status": "pass",
+      "detail": "unit suite passed"
+    },
+    {
+      "name": "security review prompt",
+      "status": "pass",
+      "detail": "auth and workflow changes were routed"
+    }
+  ],
+  "missing_evidence": [],
+  "open_questions": []
+}

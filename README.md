@@ -11,6 +11,8 @@ Agents can leave reviewers with one flat diff and a polished closeout. `agent-re
 - Suggested reviewer owner per lane.
 - Handoff order that puts high-risk review before general implementation review.
 - Lane-specific questions for the reviewer.
+- Optional `agent-proof-packet.v1` evidence that is complete, has passing
+  checks, and matches the same diff before checks are shown beside review lanes.
 
 The tool is dependency-free and local-first. It does not call GitHub, infer private team ownership, or pretend to replace code review.
 
@@ -33,6 +35,7 @@ PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff
 git diff -- . | PYTHONPATH=src python3 -m agent_review_map -
 PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff
 PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --format json
+PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --proof-packet examples/proof-packet.json
 ```
 
 ## Example Output
@@ -67,6 +70,16 @@ PYTHONPATH=src python3 -m agent_review_map examples/mixed.diff --format json
 - `product-docs`: README, docs, product, roadmap, and TODO files.
 - `tests`: test directories and test/spec files.
 - `application`: source/app/lib files and common implementation extensions.
+
+## Proof Packet Evidence
+
+Use `--proof-packet` when a review map should show which lanes already have
+structured evidence. The proof packet must use `agent-proof-packet.v1`, have a
+`complete` verdict, include passing checks, include changed-file evidence, have
+no missing evidence, and match the provided diff.
+
+Packet checks are displayed as lane evidence only for matching files. They do
+not remove lanes, change owners, change handoff order, or replace review.
 
 ## Development
 
